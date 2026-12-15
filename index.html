@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="description" content="通过真实 3D 模型与组装动画，探索我界 E1 四类模块如何组合成不同机器人形态。">
+  <title>我界 E1 — 模块化机器人</title>
+  <link rel="stylesheet" href="style.css?v=e1-9">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="我界 E1 首页"><span class="brand-mark">E1</span><span>我界</span></a>
+    <nav aria-label="主导航"><a href="#explore">形态探索</a><a href="#modules">四类模块</a><a href="#combinations">组合方式</a></nav>
+    <a class="header-link" href="#explore">开始探索 <span>↗</span></a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> E1 MODULAR ROBOTICS</p>
+      <h1>四类模块。<br><span>组合出四种形态。</span></h1>
+      <p class="hero-copy">认识交互头、运控、双臂与双足模块。<br class="desktop-break">看同一套模块如何组合成不同机器人。</p>
+      <a class="hero-cta" href="#explore">探索模块组合 <span>↓</span></a>
+      <div class="hero-meta"><span>真实三维模型</span><i></i><span>可交互组装演示</span><i></i><span>4 种形态</span></div>
+    </section>
+
+    <section id="explore" class="explore-section">
+      <div class="section-intro">
+        <div><p class="eyebrow">01 / 形态探索</p><h2>同一套模块，<span>四种组合方式。</span></h2></div>
+        <p>拖动模型旋转视角，拖动滑块展开模块。<br class="desktop-break"><span class="zoom-hint">按住 Ctrl 滚动鼠标滚轮可缩放模型。</span></p>
+      </div>
+      <div class="model-stage">
+        <div class="stage-label"><span class="stage-mark">E1</span><span id="viewlabel">双足 · 三维模型</span></div>
+
+        <div id="canvas" aria-label="可旋转和缩放的机器人三维模型"></div>
+        <div id="loading" role="status">正在加载真实模型…</div>
+        <div class="stage-controls"><button id="reset" class="icon-button" aria-label="重置视角并合拢模块">↻ <span>重置</span></button><button id="rotate" class="icon-button" aria-pressed="false">◌ <span>自动旋转</span></button></div>
+        <div class="stage-bar">
+          <div class="explode-control">
+            <label for="explode">模块展开</label>
+            <input id="explode" type="range" min="0" max="100" step="1" value="0" disabled>
+            <output id="amount" for="explode" aria-live="off">0%</output>
+          </div>
+          <button type="button" class="play-button" id="play-assembly" disabled><span aria-hidden="true">▶</span><b>播放组装演示</b></button>
+        </div>
+      </div>
+      <div class="shape-selector" role="group" aria-label="选择机器人形态">
+        <button data-kind="wheeled"><span class="shape-index">01</span><span class="shape-name">小四轮</span><span class="shape-equation">交互头 + 双臂带轮 + 运控 + 双臂带轮</span><span class="shape-arrow">↗</span></button>
+        <button data-kind="biped" class="active"><span class="shape-index">02</span><span class="shape-name">双足</span><span class="shape-equation">交互头 + 双臂 + 运控 + 双足</span><span class="shape-arrow">↗</span></button>
+        <button data-kind="quadruped"><span class="shape-index">03</span><span class="shape-name">大四足</span><span class="shape-equation">双足 + 运控 + 连接件 + 运控 + 双足</span><span class="shape-arrow">↗</span></button>
+        <button data-kind="compact"><span class="shape-index">04</span><span class="shape-name">小四足</span><span class="shape-equation">交互头 + 双臂 + 运控 + 双臂</span><span class="shape-arrow">↗</span></button>
+      </div>
+      <div class="assembly-panel">
+        <div class="assembly-copy"><p class="eyebrow">组装顺序</p><h3>从运控模块开始。</h3><p id="description">先定位运控模块，依次装上双足模块、双臂模块和交互头模块。</p></div>
+        <div class="assembly-action"><div id="assembly" class="assembly" aria-label="当前组装顺序"></div><p id="assembly-status" aria-live="polite">点击播放，查看当前形态如何由模块组合而成。</p><button class="text-link" id="play-below" disabled>播放组装演示</button></div>
+      </div>
+    </section>
+
+    <section id="modules" class="modules-section">
+      <div class="section-intro section-intro-centered"><p class="eyebrow">02 / 模块系统</p><h2>四类模块。<span>组合成整机。</span></h2><p>悬停预览，点击固定。拖动旋转模型，再次点击翻回。</p></div>
+      <div class="module-grid" role="group" aria-label="了解四类模块">
+        <button class="module-card" data-module="head" aria-label="交互头模块：悬停或点击翻面查看三维模型">
+          <span class="module-card-inner">
+            <span class="module-card-face module-card-front"><span class="module-visual"><img src="./assets/head.jpg" alt=""></span><b>交互头模块</b><span class="module-card-sub">感知与交互</span><span class="module-card-note">大四足不安装此模块</span></span>
+            <span class="module-card-face module-card-back"><span class="module-preview-label"><b>交互头模块</b><i>拖动旋转</i></span><span class="module-preview" data-preview="head"><span class="preview-loading">加载三维模型…</span></span></span>
+          </span>
+        </button>
+        <button class="module-card" data-module="control" aria-label="运控模块：悬停或点击翻面查看三维模型">
+          <span class="module-card-inner">
+            <span class="module-card-face module-card-front"><span class="module-visual"><img src="./assets/control.jpg" alt=""></span><b>运控模块</b><span class="module-card-sub">运动控制单元</span><span class="module-card-note">大四足前后各装一个</span></span>
+            <span class="module-card-face module-card-back"><span class="module-preview-label"><b>运控模块</b><i>拖动旋转</i></span><span class="module-preview" data-preview="control"><span class="preview-loading">加载三维模型…</span></span></span>
+          </span>
+        </button>
+        <button class="module-card" data-module="arms" aria-label="双臂模块：悬停或点击翻面查看三维模型">
+          <span class="module-card-inner">
+            <span class="module-card-face module-card-front"><span class="module-visual"><img src="./assets/arms.jpg" alt=""></span><b>双臂模块</b><span class="module-card-sub">肩胸与左右双臂</span><span class="module-card-note">小四轮版本带轮子</span></span>
+            <span class="module-card-face module-card-back"><span class="module-preview-label"><b>双臂模块</b><i>拖动旋转</i></span><span class="module-preview" data-preview="arms"><span class="preview-loading">加载三维模型…</span></span></span>
+          </span>
+        </button>
+        <button class="module-card" data-module="feet" aria-label="双足模块：悬停或点击翻面查看三维模型">
+          <span class="module-card-inner">
+            <span class="module-card-face module-card-front"><span class="module-visual"><img src="./assets/feet.jpg" alt=""></span><b>双足模块</b><span class="module-card-sub">腰部、髋关节与双腿</span><span class="module-card-note">包含脚踝与脚底</span></span>
+            <span class="module-card-face module-card-back"><span class="module-preview-label"><b>双足模块</b><i>拖动旋转</i></span><span class="module-preview" data-preview="feet"><span class="preview-loading">加载三维模型…</span></span></span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <section id="combinations" class="combination-section">
+      <div class="combination-top"><p class="eyebrow">03 / 组合逻辑</p><h2>四类模块。<br><span>各有清晰边界。</span></h2><p>双臂模块包含双臂和部分上半身。双足模块包含腰和双腿。大四足由两组双足模块、两组运控模块和中间连接件构成，不含交互头。</p><button id="compare" class="text-link">轮流查看四种形态 <span>→</span></button></div>
+      <div class="combination-art" aria-hidden="true"><div class="combo-line"><span class="combo-block">交互头</span><span class="combo-join">+</span><span class="combo-block">双臂</span><span class="combo-join">+</span><span class="combo-block core-block">运控</span><span class="combo-join">+</span><span class="combo-block">双足</span></div><div class="combo-caption">大四足：双足 + 运控 + 中间连接件 + 运控 + 双足</div></div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#top"><span class="brand-mark">E1</span><span>我界</span></a><p>模块化机器人探索<br>形态组合依照提供的模块定义。双足和大四足为足式结构，小四轮的双臂模块带轮。</p><a href="#top">回到顶部 ↑</a></footer>
+  <script type="module" src="app.js?v=e1-10"></script>
+</body>
+</html>
