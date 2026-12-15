@@ -6,7 +6,9 @@
   <meta name="theme-color" content="#f5f5f7">
   <meta name="description" content="通过真实 3D 模型与组装动画，探索我界 E1 四类模块如何组合成不同机器人形态。">
   <title>我界 E1 — 模块化机器人</title>
-  <link rel="stylesheet" href="style.css?v=e1-9">
+  <link id="e1-pack" rel="preload" as="fetch" href="./assets/e1-7b17d7c40dff.glb" data-bytes="1734540" crossorigin>
+  <link rel="stylesheet" href="assets/style-f700f6c831ff.css">
+  <script type="module" src="assets/app-1b6714d73511.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -32,7 +34,7 @@
         <div class="stage-label"><span class="stage-mark">E1</span><span id="viewlabel">双足 · 三维模型</span></div>
 
         <div id="canvas" aria-label="可旋转和缩放的机器人三维模型"></div>
-        <div id="loading" role="status">正在加载真实模型…</div>
+        <div id="loading"><div><span id="loading-text">正在加载四种形态…</span><progress id="load-progress" max="100" aria-label="模型加载进度"></progress></div></div>
         <div class="stage-controls"><button id="reset" class="icon-button" aria-label="重置视角并合拢模块">↻ <span>重置</span></button><button id="rotate" class="icon-button" aria-pressed="false">◌ <span>自动旋转</span></button></div>
         <div class="stage-bar">
           <div class="explode-control">
@@ -60,25 +62,25 @@
       <div class="module-grid" role="group" aria-label="了解四类模块">
         <button class="module-card" data-module="head" aria-label="交互头模块：悬停或点击翻面查看三维模型">
           <span class="module-card-inner">
-            <span class="module-card-face module-card-front"><span class="module-visual"><img src="./assets/head.jpg" alt=""></span><b>交互头模块</b><span class="module-card-sub">感知与交互</span><span class="module-card-note">大四足不安装此模块</span></span>
+            <span class="module-card-face module-card-front"><span class="module-visual"><img loading="lazy" decoding="async" fetchpriority="low" src="./assets/head.jpg" alt=""></span><b>交互头模块</b><span class="module-card-sub">感知与交互</span><span class="module-card-note">大四足不安装此模块</span></span>
             <span class="module-card-face module-card-back"><span class="module-preview-label"><b>交互头模块</b><i>拖动旋转</i></span><span class="module-preview" data-preview="head"><span class="preview-loading">加载三维模型…</span></span></span>
           </span>
         </button>
         <button class="module-card" data-module="control" aria-label="运控模块：悬停或点击翻面查看三维模型">
           <span class="module-card-inner">
-            <span class="module-card-face module-card-front"><span class="module-visual"><img src="./assets/control.jpg" alt=""></span><b>运控模块</b><span class="module-card-sub">运动控制单元</span><span class="module-card-note">大四足前后各装一个</span></span>
+            <span class="module-card-face module-card-front"><span class="module-visual"><img loading="lazy" decoding="async" fetchpriority="low" src="./assets/control.jpg" alt=""></span><b>运控模块</b><span class="module-card-sub">运动控制单元</span><span class="module-card-note">大四足前后各装一个</span></span>
             <span class="module-card-face module-card-back"><span class="module-preview-label"><b>运控模块</b><i>拖动旋转</i></span><span class="module-preview" data-preview="control"><span class="preview-loading">加载三维模型…</span></span></span>
           </span>
         </button>
         <button class="module-card" data-module="arms" aria-label="双臂模块：悬停或点击翻面查看三维模型">
           <span class="module-card-inner">
-            <span class="module-card-face module-card-front"><span class="module-visual"><img src="./assets/arms.jpg" alt=""></span><b>双臂模块</b><span class="module-card-sub">肩胸与左右双臂</span><span class="module-card-note">小四轮版本带轮子</span></span>
+            <span class="module-card-face module-card-front"><span class="module-visual"><img loading="lazy" decoding="async" fetchpriority="low" src="./assets/arms.jpg" alt=""></span><b>双臂模块</b><span class="module-card-sub">肩胸与左右双臂</span><span class="module-card-note">小四轮版本带轮子</span></span>
             <span class="module-card-face module-card-back"><span class="module-preview-label"><b>双臂模块</b><i>拖动旋转</i></span><span class="module-preview" data-preview="arms"><span class="preview-loading">加载三维模型…</span></span></span>
           </span>
         </button>
         <button class="module-card" data-module="feet" aria-label="双足模块：悬停或点击翻面查看三维模型">
           <span class="module-card-inner">
-            <span class="module-card-face module-card-front"><span class="module-visual"><img src="./assets/feet.jpg" alt=""></span><b>双足模块</b><span class="module-card-sub">腰部、髋关节与双腿</span><span class="module-card-note">包含脚踝与脚底</span></span>
+            <span class="module-card-face module-card-front"><span class="module-visual"><img loading="lazy" decoding="async" fetchpriority="low" src="./assets/feet.jpg" alt=""></span><b>双足模块</b><span class="module-card-sub">腰部、髋关节与双腿</span><span class="module-card-note">包含脚踝与脚底</span></span>
             <span class="module-card-face module-card-back"><span class="module-preview-label"><b>双足模块</b><i>拖动旋转</i></span><span class="module-preview" data-preview="feet"><span class="preview-loading">加载三维模型…</span></span></span>
           </span>
         </button>
@@ -91,6 +93,5 @@
     </section>
   </main>
   <footer><a class="brand" href="#top"><span class="brand-mark">E1</span><span>我界</span></a><p>模块化机器人探索<br>形态组合依照提供的模块定义。双足和大四足为足式结构，小四轮的双臂模块带轮。</p><a href="#top">回到顶部 ↑</a></footer>
-  <script type="module" src="app.js?v=e1-10"></script>
 </body>
 </html>
