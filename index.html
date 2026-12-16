@@ -7,22 +7,22 @@
   <meta name="description" content="通过真实 3D 模型与组装动画，探索我界 E1 四类模块如何组合成不同机器人形态。">
   <title>我界 E1 — 模块化机器人</title>
   <link id="e1-pack" rel="preload" as="fetch" href="./assets/e1-7b17d7c40dff.glb" data-bytes="1734540" crossorigin>
-  <link rel="stylesheet" href="assets/style-f700f6c831ff.css">
-  <script type="module" src="assets/app-1b6714d73511.js"></script>
+  <link rel="stylesheet" href="assets/style-db57da8af8c7.css">
+  <script type="module" src="assets/app-b2db5380f51b.js"></script>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#top" aria-label="我界 E1 首页"><span class="brand-mark">E1</span><span>我界</span></a>
     <nav aria-label="主导航"><a href="#explore">形态探索</a><a href="#modules">四类模块</a><a href="#combinations">组合方式</a></nav>
-    <a class="header-link" href="#explore">开始探索 <span>↗</span></a>
+    <a class="header-link" href="#build">自由搭建</a>
   </header>
   <main id="top">
     <section class="hero">
       <p class="eyebrow"><span class="eyebrow-dot"></span> E1 MODULAR ROBOTICS</p>
-      <h1>四类模块。<br><span>组合出四种形态。</span></h1>
+      <h1>四类模块。<br><span>自由组合新形态。</span></h1>
       <p class="hero-copy">认识交互头、运控、双臂与双足模块。<br class="desktop-break">看同一套模块如何组合成不同机器人。</p>
       <a class="hero-cta" href="#explore">探索模块组合 <span>↓</span></a>
-      <div class="hero-meta"><span>真实三维模型</span><i></i><span>可交互组装演示</span><i></i><span>4 种形态</span></div>
+      <div class="hero-meta"><span>真实三维模型</span><i></i><span>可交互组装演示</span><i></i><span>自由搭建</span></div>
     </section>
 
     <section id="explore" class="explore-section">
@@ -57,8 +57,44 @@
       </div>
     </section>
 
+    <section id="build" aria-labelledby="build-heading">
+      <div class="section-intro">
+        <div><p class="eyebrow">02 / 自由搭建</p><h2 id="build-heading">从运控模块开始，<span>自己搭一台。</span></h2></div>
+        <p>点模块或「＋」查看可选部件。<br class="desktop-break">两端可混搭，机身可延长。</p>
+      </div>
+      <div class="workbench">
+        <div class="build-stage">
+          <div class="build-tools">
+            <span id="build-status" role="status">正在准备搭建区…</span>
+            <div>
+              <button id="build-undo" disabled title="撤销" aria-label="撤销"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v2"/></svg></button>
+              <button id="build-redo" disabled title="重做" aria-label="重做"><svg viewBox="0 0 24 24"><path d="m15 5 5 5-5 5m5-5H10a6 6 0 0 0-6 6v2"/></svg></button>
+              <button id="build-clear" disabled>重新搭建</button>
+            </div>
+          </div>
+          <div id="build-canvas" aria-label="自由搭建三维视图"></div>
+          <div id="build-ports"></div>
+          <div class="build-view">
+            <span>拖动旋转 · 点击选中</span>
+            <div>
+              <button id="build-out" aria-label="缩小" title="缩小">−</button>
+              <button id="build-home" title="复位视角" aria-label="复位视角"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></svg></button>
+              <button id="build-in" aria-label="放大" title="放大">+</button>
+            </div>
+          </div>
+        </div>
+        <aside class="build-panel" aria-label="拼接选项">
+          <div class="build-title"><h3 id="build-name">运控模块</h3><button id="build-remove" hidden></button></div>
+          <p id="build-hint" aria-live="polite">正在读取模块…</p>
+          <div id="build-options" role="group" aria-label="可拼接模块"></div>
+          <div id="build-actions" hidden><button id="build-cancel">取消</button><button id="build-add">确认拼接</button></div>
+        </aside>
+        <div class="build-list"><span id="build-count">已安装</span><div id="build-pieces" role="group" aria-label="选择已安装模块"></div></div>
+      </div>
+    </section>
+
     <section id="modules" class="modules-section">
-      <div class="section-intro section-intro-centered"><p class="eyebrow">02 / 模块系统</p><h2>四类模块。<span>组合成整机。</span></h2><p>悬停预览，点击固定。拖动旋转模型，再次点击翻回。</p></div>
+      <div class="section-intro section-intro-centered"><p class="eyebrow">03 / 模块系统</p><h2>四类模块。<span>组合成整机。</span></h2><p>悬停预览，点击固定。拖动旋转模型，再次点击翻回。</p></div>
       <div class="module-grid" role="group" aria-label="了解四类模块">
         <button class="module-card" data-module="head" aria-label="交互头模块：悬停或点击翻面查看三维模型">
           <span class="module-card-inner">
@@ -88,7 +124,7 @@
     </section>
 
     <section id="combinations" class="combination-section">
-      <div class="combination-top"><p class="eyebrow">03 / 组合逻辑</p><h2>四类模块。<br><span>各有清晰边界。</span></h2><p>双臂模块包含双臂和部分上半身。双足模块包含腰和双腿。大四足由两组双足模块、两组运控模块和中间连接件构成，不含交互头。</p><button id="compare" class="text-link">轮流查看四种形态 <span>→</span></button></div>
+      <div class="combination-top"><p class="eyebrow">04 / 组合逻辑</p><h2>四类模块。<br><span>各有清晰边界。</span></h2><p>双臂模块包含双臂和部分上半身。双足模块包含腰和双腿。大四足由两组双足模块、两组运控模块和中间连接件构成，不含交互头。</p><button id="compare" class="text-link">轮流查看四种形态 <span>→</span></button></div>
       <div class="combination-art" aria-hidden="true"><div class="combo-line"><span class="combo-block">交互头</span><span class="combo-join">+</span><span class="combo-block">双臂</span><span class="combo-join">+</span><span class="combo-block core-block">运控</span><span class="combo-join">+</span><span class="combo-block">双足</span></div><div class="combo-caption">大四足：双足 + 运控 + 中间连接件 + 运控 + 双足</div></div>
     </section>
   </main>
